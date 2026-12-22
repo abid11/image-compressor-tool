@@ -1,0 +1,8 @@
+{
+  "name": "Image Compressor",
+  "description": "Image Compressor — Compress JPG, PNG \u0026 WebP Online Free. Client-side bulk compression, resize, convert, target KB, ZIP download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
