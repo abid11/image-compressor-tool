@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://image-compressor-tool.vercel.app/sitemap.xml
+Sitemap: https://image-compressor-tool-hazel.vercel.app/sitemap.xml
+
+
