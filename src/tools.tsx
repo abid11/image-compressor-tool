@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Download, FileText, Film, Image as ImageIcon, Loader2, PenLine, ShieldCheck, Sparkles, Trash2, Upload, X } from 'lucide-react';
 
 // All tools run 100% in the browser. PDF libraries are loaded from a CDN on
@@ -96,7 +96,7 @@ export function ToolPage({ path }: { path: string }) {
   const [compressMode, setCompressMode] = useState('strong');
   const [resolution, setResolution] = useState(720); const [bitrate, setBitrate] = useState(1200);
   const [thumbTime, setThumbTime] = useState(0); const [duration, setDuration] = useState(0);
-  const videoUrl = files[0] && tool.cat === 'Video' ? URL.createObjectURL(files[0]) : '';
+  const videoUrl = useMemo(() => files[0] && tool.cat === 'Video' ? URL.createObjectURL(files[0]) : '', [files, tool.cat]);
   useEffect(() => { setFiles([]); setResults([]); setStatus(''); setProgress(-1); }, [path]);
   const addResult = (name: string, blob: Blob) => setResults(r => [...r, { name, url: URL.createObjectURL(blob), size: blob.size }]);
   const pick = (list: FileList | File[]) => { const arr = Array.from(list); setFiles(tool.multi ? [...files, ...arr] : arr.slice(0, 1)); setResults([]); setStatus(''); };
@@ -307,7 +307,7 @@ export function ToolPage({ path }: { path: string }) {
 
   const sigPoint = (e: React.PointerEvent) => { const c = sigRef.current!; const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; };
   const needsFile = path !== '/pdf-maker';
-  return <main className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
+  return <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
     <p className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-bold text-emerald-800"><ShieldCheck size={16} /> 100% private — files never leave your device</p>
     <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">{tool.name}</h1>
     <p className="mt-3 max-w-2xl text-lg leading-8 text-slate-600">{tool.desc} Free, no sign-up, no watermark — everything is processed locally in your browser.</p>
@@ -329,7 +329,7 @@ export function ToolPage({ path }: { path: string }) {
         <span className="min-w-0 flex-1 truncate font-semibold text-slate-800">{i + 1}. {f.name}</span><span className="text-slate-500">{fmt(f.size)}</span>
         {path === '/merge-pdf' && <><button aria-label="Move up" onClick={() => move(i, -1)} className="rounded-lg p-1.5 hover:bg-white"><ArrowUp size={16} /></button><button aria-label="Move down" onClick={() => move(i, 1)} className="rounded-lg p-1.5 hover:bg-white"><ArrowDown size={16} /></button></>}
         <button aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-slate-500 hover:bg-white hover:text-red-600"><Trash2 size={16} /></button></li>)}</ul>}
-      {tool.cat === 'Video' && files[0] && <video ref={videoRef} src={videoUrl} controls playsInline className="mt-5 max-h-80 w-full rounded-3xl bg-black" onLoadedMetadata={e => { setDuration(e.currentTarget.duration || 0); setThumbTime(Math.min(1, (e.currentTarget.duration || 2) / 2)); }} />}
+      {tool.cat === 'Video' && files[0] && <video ref={videoRef} src={videoUrl} controls playsInline className="mt-5 max-h-80 w-full rounded-3xl bg-black" onLoadedMetadata={e => { const d = Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0; setDuration(d); setThumbTime(Math.min(1, (d || 2) / 2)); }} />}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {path === '/split-pdf' && <><Field label="Split mode"><select className={inputCls} value={splitMode} onChange={e => setSplitMode(e.target.value)}><option value="range">Extract page ranges</option><option value="every">Every page as its own PDF</option></select></Field>
           {splitMode === 'range' && <Field label="Pages (e.g. 1-3, 5)"><input className={inputCls} value={range} onChange={e => setRange(e.target.value)} /></Field>}</>}
@@ -387,5 +387,5 @@ export function ToolPage({ path }: { path: string }) {
       <h2 className="text-2xl font-black text-slate-950">More free tools</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{TOOLS.filter(t => t.path !== path).slice(0, 6).map(t => <ToolCard key={t.path} t={t} />)}</div>
     </section>
-  </main>;
+  </div>;
 }
