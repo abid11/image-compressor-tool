@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://image-compressor-tool.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/how-to-compress-images-without-losing-quality</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/jpg-vs-png-vs-webp-which-format</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/compress-image-to-100kb</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/compress-images-for-websites-speed</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/reduce-image-size-for-email-and-forms</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/image-quality-vs-file-size-guide</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/compress-png-transparency-guide</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/webp-conversion-benefits</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/resize-vs-compress-difference</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/blog/bulk-image-compression-workflow</loc><priority>0.7</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/about</loc><priority>0.5</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/privacy</loc><priority>0.5</priority></url>
-<url><loc>https://image-compressor-tool.vercel.app/contact</loc><priority>0.5</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/how-to-compress-images-without-losing-quality</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/jpg-vs-png-vs-webp-which-format</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/compress-image-to-100kb</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/compress-images-for-websites-speed</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/reduce-image-size-for-email-and-forms</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/image-quality-vs-file-size-guide</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/compress-png-transparency-guide</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/webp-conversion-benefits</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/resize-vs-compress-difference</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/blog/bulk-image-compression-workflow</loc><priority>0.7</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/about</loc><priority>0.5</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/privacy</loc><priority>0.5</priority></url>
+<url><loc>https://image-compressor-tool-hazel.vercel.app/contact</loc><priority>0.5</priority></url>
 </urlset>
